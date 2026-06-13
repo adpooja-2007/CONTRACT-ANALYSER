@@ -9,7 +9,7 @@ Legiscribe AI is a full-stack, AI-powered legal contract audit and review platfo
 ```mermaid
 graph TD
     A[React Client - Port 3000] <-->|JSON / JWT / Multi-part| B[Express Backend - Port 5000]
-    B <-->|SQLite - local database.sqlite| C[(Sequelize DB)]
+    B <-->|MongoDB Connection| C[(MongoDB Database)]
     B <-->|JSON API requests| D[FastAPI AI Service - Port 8000]
     D -->|SentenceTransformers| E(Local Embeddings)
     D -->|Google Gemini API / Mock Mode| F(LLM Generation)
@@ -17,7 +17,7 @@ graph TD
 ```
 
 - **Frontend**: React.js (Vite) + Tailwind CSS v4 + Lucide Icons.
-- **Backend**: Node.js + Express + SQLite (Sequelize ORM) + PDFKit (Report Generation).
+- **Backend**: Node.js + Express + MongoDB (Mongoose ODM) + PDFKit (Report Generation).
 - **AI Service**: Python 3.13 + FastAPI + pdfplumber + SentenceTransformers (local embeddings) + Google Gemini API (LLM) + NumPy/ChromaDB (Vector Search).
 
 ---
@@ -92,7 +92,7 @@ legal-document-summarizer/
    ```bash
    npm run dev
    ```
-   The backend starts on [http://localhost:5000](http://localhost:5000) and automatically syncs the SQLite database file (`database.sqlite`).
+   The backend starts on [http://localhost:5000](http://localhost:5000) and connects to MongoDB.
 
 ---
 
