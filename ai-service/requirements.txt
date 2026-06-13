@@ -1,0 +1,18 @@
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.4
+python-dotenv>=1.0.1
+pypdf>=4.1.0
+pdfplumber>=0.11.0
+python-docx>=1.1.0
+numpy>=1.26.4
+google-generativeai>=0.4.1
+# Heavy local ML dependencies (commented out due to disk space limits).
+# The codebase automatically falls back to Hugging Face Inference API and regex engines if these are not installed.
+# To run completely offline, free up disk space and uncomment the following lines:
+# transformers>=4.40.0
+# sentence-transformers>=2.7.0
+# torch>=2.2.0
+# spacy>=3.7.0
+# scikit-learn>=1.4.0
+

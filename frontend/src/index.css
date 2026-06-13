@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  
+  --color-bg-primary: #FAFBFC;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-border-premium: #E7ECF0;
+  --color-accent-primary: #2F5D62;
+  --color-accent-secondary: #6D8B74;
+  --color-accent-soft: #D7E9F7;
+  
+  /* Risk Palette */
+  --color-risk-low: #CDEAC0;
+  --color-risk-medium: #FBE7C6;
+  --color-risk-high: #F8D7DA;
+}
+
+/* Global resets and base styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #FAFBFC;
+  color: #111827;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Premium Card Layout */
+.premium-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E7ECF0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card-hover:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  border-color: #2F5D62;
+}
+
+/* Custom Scrollbars for light theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFBFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E7ECF0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B7280;
+}
+
+/* Focus States and Utilities */
+.focus-ring:focus {
+  outline: 2px solid #2F5D62;
+  outline-offset: 2px;
+}
+
+/* Micro-animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
